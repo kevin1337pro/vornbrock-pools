@@ -12,7 +12,7 @@ Step**, **ohne npm-Dependencies**. Einfach `index.html` öffnen — fertig.
 
 ## Live-Demo
 
-> Wird nach dem Deployment hier ergänzt.
+**→ https://kevin1337pro.github.io/vornbrock-pools/**
 
 ---
 
