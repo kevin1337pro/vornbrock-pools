@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Foto-Briefing — Vornbrock Pools Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+  :root {
+    --cream: #f5f3ee; --ink: #0e1a26; --navy: #1a3a52;
+    --pool: #2d7a9e; --sand: #c9a96e; --sand-deep: #a3884f;
+    --rule: rgba(14,26,38,0.14);
+    --display: "Bricolage Grotesque", sans-serif;
+    --ui: "Geist", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: var(--ui); -webkit-font-smoothing: antialiased;
+    padding: 60px 8vw 80px;
+    max-width: 1400px; margin-left: auto; margin-right: auto;
+  }
+  header { margin-bottom: 60px; border-bottom: 1px solid var(--rule); padding-bottom: 40px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--navy); opacity: 0.7; margin-bottom: 16px; }
+  h1 { margin: 0 0 16px; font-family: var(--display); font-weight: 500; font-size: clamp(48px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.025em; color: var(--navy); }
+  h1 em { font-style: italic; font-weight: 400; color: var(--sand-deep); }
+  header p { margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; opacity: 0.85; }
+
+  section { margin-top: 60px; }
+  section > h2 {
+    margin: 0 0 8px; font-family: var(--display); font-weight: 500;
+    font-size: 36px; letter-spacing: -0.02em; color: var(--navy);
+  }
+  section > h2 em { font-style: italic; font-weight: 400; color: var(--sand-deep); }
+  section > .desc { margin: 0 0 28px; font-size: 14px; opacity: 0.75; max-width: 640px; line-height: 1.55; }
+
+  .photo-list {
+    display: grid; gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .photo-row {
+    display: grid;
+    grid-template-columns: 110px 1.5fr 2fr 1fr 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .photo-row .id {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--sand-deep); font-weight: 500;
+  }
+  .photo-row .what {
+    font-family: var(--display); font-size: 22px; font-weight: 500;
+    letter-spacing: -0.015em; line-height: 1.1; color: var(--navy);
+  }
+  .photo-row .what em { font-style: italic; font-weight: 400; color: var(--sand-deep); }
+  .photo-row .what small {
+    display: block; margin-top: 6px; font-family: var(--ui); font-size: 12px;
+    font-weight: 400; letter-spacing: 0; opacity: 0.7; line-height: 1.5;
+    text-transform: none;
+  }
+  .photo-row .brief {
+    font-size: 13px; line-height: 1.55; opacity: 0.82;
+  }
+  .photo-row .meta {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--ink); opacity: 0.7; line-height: 1.7; text-transform: uppercase;
+  }
+  .photo-row .meta b { display: block; font-weight: 500; color: var(--navy); }
+
+  .ratio {
+    width: 100%; max-width: 120px;
+    background: repeating-linear-gradient(135deg, rgba(14,26,38,0.06) 0 6px, rgba(14,26,38,0.10) 6px 7px);
+    border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+    color: var(--navy); opacity: 0.65;
+  }
+
+  .notes {
+    margin-top: 60px;
+    padding: 32px;
+    background: var(--navy); color: #f6f1e6;
+    border-radius: 2px;
+  }
+  .notes h3 { margin: 0 0 16px; font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--sand); }
+  .notes ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .notes li { font-size: 14px; line-height: 1.55; opacity: 0.92; padding-left: 18px; position: relative; }
+  .notes li::before { content: "→"; position: absolute; left: 0; color: var(--sand); }
+
+  .summary {
+    margin-top: 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .summary .stat {
+    border: 1px solid var(--rule); padding: 20px;
+  }
+  .summary .stat .n {
+    font-family: var(--display); font-size: 48px; font-weight: 400;
+    letter-spacing: -0.03em; line-height: 1; color: var(--navy);
+  }
+  .summary .stat .l {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.7; margin-top: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .photo-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+    .ratio { max-width: none; height: 80px; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media print {
+    body { background: white; padding: 30px; }
+    .notes { background: #1a3a52 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .photo-row { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">VORNBROCK POOLS GMBH · WEBSITE-PITCH</div>
+  <h1>Was wir an<br/><em>Fotos brauchen.</em></h1>
+  <p>Diese Liste zeigt alle Foto-Slots der Website mit ID, gewünschtem Format, Pixel-Maßen und einem kurzen Inhalts-Briefing. Die IDs (z.B. <strong>IMG·H01</strong>) erscheinen 1:1 als Platzhalter in der Live-Seite — so kann jeder Foto-Slot eindeutig zugeordnet werden.</p>
+</header>
+
+<div class="summary">
+  <div class="stat"><div class="n">16</div><div class="l">Fotos insgesamt</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">Person freigestellt</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">Pool-Modelle</div></div>
+  <div class="stat"><div class="n">8</div><div class="l">Referenz-Projekte</div></div>
+</div>
+
+<section>
+  <h2>01 · Hero — <em>Die springende Person</em></h2>
+  <p class="desc">Das Herzstück der ganzen Seite. Diese eine Person scrollt vom Sprungbrett ins Wasser. Wichtig: <strong>transparenter Hintergrund</strong> (PNG mit Alpha) — wir setzen sie auf unseren animierten Hintergrund. Pose: stehend, frontal oder leicht seitlich, in Badehose / Badeanzug.</p>
+  <div class="photo-list">
+    <div class="photo-row">
+      <div class="id">IMG·H01</div>
+      <div class="what">Person <em>am Sprungbrett</em><small>Ganzkörper, freigestellt</small></div>
+      <div class="brief">Eine Person (Modell oder Bauherr), Ganzkörper­aufnahme, in entspannter Sprungbrett-Pose. Studio-Licht oder natürliches Tageslicht von vorne. Freistellbar oder schon freigestellt.</div>
+      <div class="meta"><b>3:7.5 vertikal</b>600 × 1500 px<br/>PNG · TRANSPARENT</div>
+      <div class="ratio" style="aspect-ratio: 3 / 7.5">3 : 7.5</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>02 · Über uns — <em>Handwerk</em></h2>
+  <p class="desc">Eine starke Werkstatt- oder Portrait-Aufnahme, die das Versprechen „handgefertigt, drei Generationen" trägt.</p>
+  <div class="photo-list">
+    <div class="photo-row">
+      <div class="id">IMG·A01</div>
+      <div class="what">Werkstatt <em>Münsterland</em><small>Lukas Vornbrock oder Detail-Aufnahme</small></div>
+      <div class="brief">Lukas in der Werkstatt — Hände im Bild, an einem Pool-Detail (Fliese, Becken­rand, Plan). Frühe Morgensonne, warme Farben, viel Tiefe.</div>
+      <div class="meta"><b>3:4 vertikal</b>1500 × 2000 px<br/>JPG · FARBE WARM</div>
+      <div class="ratio" style="aspect-ratio: 3/4">3 : 4</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>03 · Pool-Modelle — <em>5 Hero-Bilder</em></h2>
+  <p class="desc">Je Modell ein „Signature Shot". Großzügig komponiert, Wasser ruhig, Architektur im Vordergrund. Im Idealfall jeweils zur goldenen Stunde.</p>
+  <div class="photo-list">
+    <div class="photo-row">
+      <div class="id">IMG·M01</div>
+      <div class="what">Modell <em>Klare Linie</em><small>Skimmer / Beton</small></div>
+      <div class="brief">Pool von oben oder leicht erhöhter Perspektive. Wasserspiegel ruhig, Haus im Hintergrund unscharf, frühe Abendsonne. Architektonisch, monolithisch.</div>
+      <div class="meta"><b>16:9 horizontal</b>2400 × 1350 px<br/>JPG · FARBE WARM</div>
+      <div class="ratio" style="aspect-ratio: 16/9">16 : 9</div>
+    </div>
+    <div class="photo-row">
+      <div class="id">IMG·M02</div>
+      <div class="what">Modell <em>Stille Bucht</em><small>Naturpool</small></div>
+      <div class="brief">Naturpool aus der Distanz, Regenerations­zone (Pflanzen) im Vordergrund, Schwimmzone hinten. Natürliche Farben, kein Postkarten-Blau.</div>
+      <div class="meta"><b>4:3 horizontal</b>1600 × 1200 px<br/>JPG · FARBE NATÜRLICH</div>
+      <div class="ratio" style="aspect-ratio: 4/3">4 : 3</div>
+    </div>
+    <div class="photo-row">
+      <div class="id">IMG·M03</div>
+      <div class="what">Modell <em>Überlauf</em><small>Infinity-Pool</small></div>
+      <div class="brief">Infinity-Kante mit Blick in die Landschaft. Horizontline klar erkennbar, Wasser scheint nahtlos in die Ferne zu fließen.</div>
+      <div class="meta"><b>4:3 horizontal</b>1600 × 1200 px<br/>JPG · FARBE WEIT</div>
+      <div class="ratio" style="aspect-ratio: 4/3">4 : 3</div>
+    </div>
+    <div class="photo-row">
+      <div class="id">IMG·M04</div>
+      <div class="what">Modell <em>Sole Bad</em><small>Indoor / Salzwasser</small></div>
+      <div class="brief">Indoor-Pool, gedimmtes Licht, Fokus auf Wasseroberfläche. Eventuell leichter Dampf, dunkle Wandfarbe.</div>
+      <div class="meta"><b>4:3 horizontal</b>1600 × 1200 px<br/>JPG · FARBE GEDÄMPFT</div>
+      <div class="ratio" style="aspect-ratio: 4/3">4 : 3</div>
+    </div>
+    <div class="photo-row">
+      <div class="id">IMG·M05</div>
+      <div class="what">Modell <em>Kleinstadt</em><small>Plunge-Pool</small></div>
+      <div class="brief">Plunge-Pool, eng eingerahmt zwischen Haus und Grundstücks­grenze, Holz-Deck. Zeigt, dass auch kleine Flächen funktionieren.</div>
+      <div class="meta"><b>4:3 horizontal</b>1600 × 1200 px<br/>JPG · FARBE URBAN</div>
+      <div class="ratio" style="aspect-ratio: 4/3">4 : 3</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>04 · Projekt-Galerie — <em>8 Referenzen</em></h2>
+  <p class="desc">Echte realisierte Projekte mit Standort. Diese Bilder schaffen Vertrauen — je mehr Bauherrn-Geschichte sichtbar ist, desto besser. Verschiedene Formate für ein lebendiges Bento-Grid.</p>
+  <div class="photo-list">
+    <div class="photo-row"><div class="id">IMG·G01</div><div class="what"><em>Münster</em> · Skimmer<small>Hauptbild der Galerie</small></div><div class="brief">Großzügiger Pool aus dem Garten fotografiert, Spätsommer-Abend. Hero-Shot.</div><div class="meta"><b>16:9 horizontal</b>2400 × 1350 px</div><div class="ratio" style="aspect-ratio: 16/9">16 : 9</div></div>
+    <div class="photo-row"><div class="id">IMG·G02</div><div class="what"><em>Osnabrück</em> · Natur<small>Hochformat</small></div><div class="brief">Naturpool im Hochformat, Schilfgürtel im Vordergrund.</div><div class="meta"><b>3:4 vertikal</b>1200 × 1600 px</div><div class="ratio" style="aspect-ratio: 3/4">3 : 4</div></div>
+    <div class="photo-row"><div class="id">IMG·G03</div><div class="what"><em>Bielefeld</em> · Überlauf<small>Detail-Aufnahme</small></div><div class="brief">Detail der Überlauf-Kante mit Wasserfilm.</div><div class="meta"><b>4:3 horizontal</b>1600 × 1200 px</div><div class="ratio" style="aspect-ratio: 4/3">4 : 3</div></div>
+    <div class="photo-row"><div class="id">IMG·G04</div><div class="what"><em>Enschede</em> · Indoor<small>NL</small></div><div class="brief">Indoor-Pool mit Tageslicht von oben (Oberlicht oder Dachfenster).</div><div class="meta"><b>16:9 horizontal</b>2000 × 1125 px</div><div class="ratio" style="aspect-ratio: 16/9">16 : 9</div></div>
+    <div class="photo-row"><div class="id">IMG·G05</div><div class="what"><em>Gronau</em> · Plunge<small>Quadrat</small></div><div class="brief">Plunge-Pool, Quadrat-Ausschnitt.</div><div class="meta"><b>1:1 quadrat</b>1200 × 1200 px</div><div class="ratio" style="aspect-ratio: 1/1">1 : 1</div></div>
+    <div class="photo-row"><div class="id">IMG·G06</div><div class="what"><em>Rheine</em> · Garten<small>Drohne</small></div><div class="brief">Garten-Detail aus Drohnenperspektive — vermittelt Maßstab.</div><div class="meta"><b>1:1 quadrat</b>1200 × 1200 px</div><div class="ratio" style="aspect-ratio: 1/1">1 : 1</div></div>
+    <div class="photo-row"><div class="id">IMG·G07</div><div class="what"><em>Meppen</em> · Solebad<small>Indoor</small></div><div class="brief">Innen, Salz-Pool, Dampf an der Oberfläche.</div><div class="meta"><b>16:9 horizontal</b>2000 × 1125 px</div><div class="ratio" style="aspect-ratio: 16/9">16 : 9</div></div>
+    <div class="photo-row"><div class="id">IMG·G08</div><div class="what"><em>Paderborn</em> · Spiegel<small>Reflexion</small></div><div class="brief">Reflexion einer Villa im Wasser, frontal — Wasser als Spiegel-Bild.</div><div class="meta"><b>4:3 horizontal</b>1600 × 1200 px</div><div class="ratio" style="aspect-ratio: 4/3">4 : 3</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>05 · Optional — <em>Nice to have</em></h2>
+  <p class="desc">Nicht zwingend erforderlich für den Pitch, würde die Seite aber noch ein Stück weiterbringen.</p>
+  <div class="photo-list">
+    <div class="photo-row"><div class="id">LOGO·01</div><div class="what">Vornbrock <em>Logo</em><small>SVG bevorzugt</small></div><div class="brief">Falls vorhanden, in SVG (skaliert für jede Auflösung). Schwarz und Weiß-Version.</div><div class="meta"><b>SVG</b>oder PNG 600 px<br/>TRANSPARENT</div><div class="ratio">SVG</div></div>
+    <div class="photo-row"><div class="id">TEAM·01</div><div class="what">Team <em>Münster</em><small>für Über-uns Ausbau</small></div><div class="brief">Gruppenfoto Team auf der Werkstatt-Rampe oder vor einem fertigen Pool.</div><div class="meta"><b>16:9 horizontal</b>2400 × 1350 px</div><div class="ratio" style="aspect-ratio: 16/9">16 : 9</div></div>
+    <div class="photo-row"><div class="id">TEST·01–03</div><div class="what">Bauherrn <em>Portraits</em><small>für Testimonials</small></div><div class="brief">3 quadratische Portraits der zitierten Bauherrn — natürlich, am liebsten am eigenen Pool. Falls nicht möglich, lassen wir die Testimonials ohne Foto.</div><div class="meta"><b>1:1 quadrat</b>800 × 800 px</div><div class="ratio" style="aspect-ratio: 1/1">1 : 1</div></div>
+  </div>
+</section>
+
+<div class="notes">
+  <h3>Allgemeine Hinweise</h3>
+  <ul>
+    <li><strong>Dateiformate:</strong> JPG für Fotos (Qualität 85 %), PNG nur für freigestellte Bilder mit Transparenz, SVG für Logos.</li>
+    <li><strong>Farbprofil:</strong> sRGB. Keine Schwarzweiß-Bearbeitung — die Website lebt von der warmen Farbpalette.</li>
+    <li><strong>Bildstil:</strong> Ruhig, architektonisch, weniger Hochglanz und mehr „bewohnt". Lieber natürliches Licht und reale Sommer-Abendstimmung als HDR/Photoshop.</li>
+    <li><strong>Personen im Bild:</strong> Falls Bauherrn im Bild, schriftliches Einverständnis vorab einholen.</li>
+    <li><strong>Dateinamen:</strong> Idealerweise <code>VP-IMG-H01.jpg</code>, <code>VP-IMG-M01.jpg</code> etc. — dann lassen sich die Slots eindeutig zuordnen.</li>
+    <li><strong>Lieferung:</strong> Per WeTransfer / Dropbox oder direkt hier im Chat. Eine Sammlung mit den Dateinamen wie oben ist optimal.</li>
+    <li><strong>Wenn etwas fehlt:</strong> Die Platzhalter sind bewusst beschriftet — der Pitch kann auch komplett ohne echte Fotos gezeigt werden. Jedes Foto, das nachgeliefert wird, ist ein Upgrade.</li>
+  </ul>
+</div>
+
+</body>
+</html>
