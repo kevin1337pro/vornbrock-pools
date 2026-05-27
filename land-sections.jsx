@@ -249,7 +249,7 @@ function Gallery() {
       </div>
       <div className="gallery-grid">
         {GALLERY.map((g, i) => (
-          <a key={i} className={`gimg ${g.cls}`}>
+          <div key={i} className={`gimg ${g.cls}`}>
             <PhotoSlot
               id={g.id} what={g.what} note={g.note}
               ratio={g.ratio} px={g.px}
@@ -258,7 +258,7 @@ function Gallery() {
               style={{ position: "absolute", inset: 0 }}
             />
             <div className="cap"><span>{g.loc}</span><span>{g.ref}</span></div>
-          </a>
+          </div>
         ))}
       </div>
     </section>
