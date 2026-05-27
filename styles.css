@@ -1320,4 +1320,77 @@ body.night .invest-cell.featured { background: #182a39; }
   .nav-logo-img { padding: 6px 10px; }
   .nav-logo-img img { height: 22px; }
   .nav-cta { padding: 10px 14px; font-size: 10px; }
+  /* gallery: reset fixed row height and collapse all spans to full width */
+  .gallery-grid { grid-auto-rows: auto; }
+  .gimg { grid-column: span 12 !important; grid-row: span 1 !important; min-height: 200px; }
+  /* models header: stack on mobile */
+  .models-head { flex-direction: column; gap: 24px; }
+  .models-head .side { max-width: 100%; text-align: left; }
+}
+
+/* ============================================================
+   SMALL TABLET / LARGE PHONE (≤ 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  /* hero: shrink dive images so they don't cover the heading */
+  .dive-img { height: clamp(180px, 35vh, 280px); }
+  .dive-img.dive-splash { height: clamp(110px, 22vh, 200px); }
+  .dive-img.dive-underwater { height: clamp(220px, 42vh, 340px); }
+  .hero-copy { max-width: 52vw; }
+
+  /* gallery head: stack label + sub-line */
+  .gallery-head { flex-direction: column; gap: 16px; padding: 0 6vw 32px; }
+  .gallery-head .side { max-width: 100%; text-align: left; }
+
+  /* footer: single-column layout */
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+
+  /* contact/location: equal padding both sides */
+  .adr-grid { grid-template-columns: 1fr; gap: 16px; }
+  .contact { padding: 8vh 6vw; }
+  .standort { padding: 8vh 6vw; }
+
+  /* press logos: 2 columns on small screens */
+  .press-logos { grid-template-columns: repeat(2, 1fr); }
+  .press { padding: 6vh 6vw; }
+
+  /* section padding reduction */
+  .process { padding: 8vh 6vw; }
+  .faq { padding: 8vh 6vw; }
+  .about { padding: 10vh 6vw 8vh; }
+  .invest { padding: 10vh 6vw 8vh; }
+  .testimonials { padding: 8vh 6vw; }
+  .dive-cta { padding: 8vh 6vw; }
+}
+
+/* ============================================================
+   PHONE (≤ 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  /* underwater stats: tighter spacing */
+  .uw-hero .stats { gap: 16px 24px; }
+  .stat .num { font-size: 44px; }
+
+  /* testimonials: reduce card padding */
+  .t-card { padding: 20px 16px; }
+  .t-card .q { font-size: 20px; }
+
+  /* FAQ question: slightly smaller on very small screens */
+  .faq-q { font-size: clamp(17px, 4.5vw, 22px); }
+
+  /* swimmer: smaller on phones */
+  .swimmer { width: clamp(120px, 28vw, 180px); }
+
+  /* press logos: compact */
+  .press-logo { height: 52px; font-size: 15px; }
+
+  /* investment cards: tighter padding */
+  .invest-cell { padding: 24px 16px; }
+
+  /* model card heading: smaller */
+  .model-card h4 { font-size: 28px; }
+
+  /* footer: reduce padding */
+  .footer { padding: 40px 6vw 24px; }
 }
